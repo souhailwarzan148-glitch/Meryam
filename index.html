@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هدية التخرج ♡</title>
+<meta name="claude:search" content="A pastel pink graduation gift game in Arabic. The recipient opens an envelope, reads a short message, solves a 3x3 swap puzzle of a congratulations card, then reads a family note. Looks like a soft romantic greeting-card app with teddy bears.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Tajawal:wght@400;500;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf4f1;--card:#fff;--ink:#4a3535;--rose:#c9798a;--soft:#f6d9d9;--sh:rgba(201,121,138,.25);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b1d21;--card:#3a272c;--ink:#f6e3e3;--rose:#e59aab;--soft:#4d3339;--sh:rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2b1d21;--card:#3a272c;--ink:#f6e3e3;--rose:#e59aab;--soft:#4d3339;--sh:rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;overflow:hidden}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s}
+.s.on{opacity:1;pointer-events:auto}
+h1,h2{margin:0;font-family:Playfair Display,Tajawal,serif;font-weight:700}
+h1{font-size:30px}h2{font-size:28px}
+p{margin:0;line-height:1.8;max-width:320px;font-size:17px}
+.big{font-size:84px;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px) rotate(-3deg)}}
+.btn{border:0;background:var(--rose);color:#fff;font:700 17px Tajawal,sans-serif;padding:12px 34px;border-radius:30px;box-shadow:0 8px 20px var(--sh);cursor:pointer}
+.ghost{background:var(--card);color:var(--rose);font-size:14px;padding:8px 16px;box-shadow:0 2px 8px var(--sh)}
+.tag{font-family:Reem Kufi,Tajawal,sans-serif;color:var(--rose);font-size:20px}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:min(86vw,340px);aspect-ratio:1;padding:6px;background:var(--card);border-radius:18px;box-shadow:0 10px 30px var(--sh);direction:ltr}
+.t{border:0;border-radius:6px;background-size:300% 300%;padding:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.t.sel{transform:scale(.92);box-shadow:0 0 0 3px var(--rose)}
+.t.ok{box-shadow:inset 0 0 0 2px #8fd19e}
+.bar{width:min(70vw,240px);height:6px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--rose);transition:width .4s}
+.row{display:flex;gap:10px}
+.note{background:var(--card);padding:26px 22px;border-radius:14px;box-shadow:0 12px 32px var(--sh);max-width:330px;transform:rotate(-1.5deg)}
+.note p{font-size:16px}
+.hl{font-family:Reem Kufi,Tajawal,sans-serif;color:var(--rose);font-size:27px;line-height:1.5}
+.h{position:fixed;top:-30px;font-size:22px;animation:up 6s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(115vh)}}
+</style>
+</head>
+<body>
+
+<section class="s on" id="s1">
+  <div class="big">💌</div>
+  <h1>أهلاً أيتها النجمة ♡</h1>
+  <p>احتفال كبير بالماستر ديالك!</p>
+  <button class="btn" onclick="go(2)">افتحي ♡</button>
+</section>
+
+<section class="s" id="s2">
+  <div class="tag">لـ Meryam</div>
+  <h2>رسالة صغيرة ليك…</h2>
+  <p>الإنجازات الكبيرة كتستاهل أكثر من مجرد رسالة نصية.</p>
+  <p>لهذا حضّرنا ليك لعبة صغيرة، من أجلك.</p>
+  <div class="big">🧸</div>
+  <button class="btn" onclick="go(3);startGame()">نلعبو ♡</button>
+</section>
+
+<section class="s" id="s3">
+  <h2>ذكرانا ♡</h2>
+  <p style="font-size:15px">رتّبي القطع باش تكتشفي المفاجأة…</p>
+  <div id="grid"></div>
+  <div class="tag" style="font-size:16px" id="cnt">0 / 9</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="row">
+    <button class="btn ghost" onclick="hint()">محتاجة شوية مساعدة؟</button>
+    <button class="btn ghost" onclick="startGame()">↻ عاودي</button>
+  </div>
+  <p style="font-size:13px;opacity:.7">كليكي على قطعة ومن بعد على قطعة أخرى باش تبدلوهم.</p>
+</section>
+
+<section class="s" id="s4">
+  <h2>You did it! 🎓</h2>
+  <div class="note">
+    <div class="tag">كلمة صغيرة…</div>
+    <p>حنا فخورين بيك بزاف. السهر، التعب، والصبر ديالك، كلشي عطى ثمارو اليوم. كل ما حلمتي بيه وصلتيه بجهدك.</p>
+    <p style="margin-top:10px">مبروك، ومنتهى الفخر بيك ♡</p>
+    <p class="tag" style="margin-top:8px">From your family</p>
+  </div>
+  <button class="btn" onclick="go(5)">كملي ♡</button>
+</section>
+
+<section class="s" id="s5">
+  <div class="big">🧸💞</div>
+  <h2>And that’s it… ♡</h2>
+  <p>بازل واحد، عائلة فخورة، و…</p>
+  <div class="hl">شهادة الماستر ديالك<br>هي غير البداية</div>
+  <p style="font-size:15px">استمري في التألق، اتبعي كل أحلامك، وتذكري أن عائلتك كتشجعك دائماً ♡</p>
+  <p><b>بحب لا ينتهي، عائلتك</b> ♡</p>
+  <button class="btn ghost" onclick="go(1)">عاودي الذكرى ♡</button>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(n){document.querySelectorAll('.s').forEach(e=>e.classList.remove('on'));$('s'+n).classList.add('on');if(n>=4)hearts()}
+function hearts(){for(let i=0;i<14;i++){const h=document.createElement('div');h.className='h';h.textContent=['♡','💗','🌸','✨'][i%4];h.style.left=Math.random()*95+'%';h.style.animationDelay=Math.random()*3+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),9500)}}
+
+// Puzzle picture: a congratulations card drawn as SVG
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde8e4"/><stop offset="1" stop-color="#f3c3cb"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#g)"/>
+<g fill="#e7a3b0" opacity=".75"><circle cx="70" cy="70" r="55"/><circle cx="540" cy="90" r="45"/><circle cx="60" cy="540" r="50"/><circle cx="545" cy="535" r="60"/><circle cx="300" cy="35" r="26"/><circle cx="35" cy="300" r="26"/><circle cx="565" cy="320" r="24"/></g>
+<g fill="#b8606f"><circle cx="70" cy="70" r="22"/><circle cx="540" cy="90" r="18"/><circle cx="60" cy="540" r="20"/><circle cx="545" cy="535" r="24"/></g>
+<polygon points="300,120 450,185 300,250 150,185" fill="#3d2b30"/>
+<path d="M210 215v55q90 45 180 0v-55l-90 40z" fill="#5a3f46"/>
+<line x1="440" y1="190" x2="440" y2="270" stroke="#d4a64a" stroke-width="5"/><circle cx="440" cy="278" r="9" fill="#d4a64a"/>
+<text x="300" y="340" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-weight="700" fill="#a8742a">CONGRATULATIONS</text>
+<text x="300" y="392" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="34" fill="#6b4a4f">on earning your Master’s Degree</text>
+<text x="300" y="460" text-anchor="middle" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#b8606f">YOU DID IT, Meryam!</text>
+<text x="300" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#6b4a4f">So proud of you ♡ Your family</text>
+</svg>`;
+const IMG='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+
+let perm=[],sel=-1;
+function startGame(){
+  do{perm=[0,1,2,3,4,5,6,7,8].sort(()=>Math.random()-.5)}while(perm.filter((v,i)=>v===i).length>2);
+  sel=-1;draw();
+}
+function draw(){
+  const g=$('grid');g.innerHTML='';let ok=0;
+  perm.forEach((v,i)=>{
+    const b=document.createElement('button');b.className='t'+(i===sel?' sel':'')+(v===i?' ok':'');
+    b.style.backgroundImage=IMG;
+    b.style.backgroundPosition=(v%3)*50+'% '+Math.floor(v/3)*50+'%';
+    if(v===i)ok++;
+    b.onclick=()=>tap(i);g.appendChild(b);
+  });
+  $('cnt').textContent=ok+' / 9';$('bar').style.width=ok/9*100+'%';
+  if(ok===9)setTimeout(()=>go(4),1100);
+}
+function tap(i){
+  if(sel<0){sel=i}else{if(sel!==i){[perm[sel],perm[i]]=[perm[i],perm[sel]]}sel=-1}
+  draw();
+}
+function hint(){
+  const i=perm.findIndex((v,k)=>v!==k);if(i<0)return;
+  const j=perm.indexOf(i);[perm[i],perm[j]]=[perm[j],perm[i]];sel=-1;draw();
+}
+</script>
+</body>
+</html>
